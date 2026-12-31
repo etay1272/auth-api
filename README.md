@@ -67,17 +67,16 @@ Generate a secret with `python -c 'import secrets; print(secrets.token_urlsafe(4
 
 ## GitHub CI/CD
 
-Create a GitHub repository, then run these commands from this directory:
+Clone the project and run its checks:
 
 ```bash
-git init -b main
-git add .
-git commit -m "Build authentication API with Docker CI/CD"
-git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin main
+git clone https://github.com/etay1272/auth-api.git
+cd auth-api
+make check
+docker compose up --build -d
 ```
 
-GitHub Actions runs tests and publishes `ghcr.io/OWNER/REPOSITORY:latest` plus a commit tag. A version tag such as `v1.0.0` publishes a semver image too. The workflow uses the repository `GITHUB_TOKEN`; enable Actions and package publishing in repository settings if needed. Production deployment depends on your host/cloud provider. Configure a protected GitHub Environment and a deployment job for that target before putting server credentials into Actions.
+GitHub Actions runs tests and publishes `ghcr.io/etay1272/auth-api:latest` plus a commit tag. A version tag such as `v1.0.0` publishes a semver image too. The workflow uses the repository `GITHUB_TOKEN`; enable Actions and package publishing in repository settings if needed. Production deployment depends on your host/cloud provider. Configure a protected GitHub Environment and a deployment job for that target before putting server credentials into Actions.
 
 ## Configuration
 
