@@ -1,7 +1,6 @@
 """Create users and login audit tables."""
 
 import sqlalchemy as sa
-
 from alembic import op
 
 
