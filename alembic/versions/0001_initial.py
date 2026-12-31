@@ -1,8 +1,8 @@
 """Create users and login audit tables."""
 
 import sqlalchemy as sa
-from alembic import op
 
+from alembic import op
 
 revision = "0001_initial"
 down_revision = None
