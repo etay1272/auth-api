@@ -29,6 +29,8 @@ By default this uses SQLite at `./auth.db` and a development-only JWT secret. Op
 
 ## Example requests
 
+The same request bodies are in `examples/`. Import the collection and environment from `postman/` to try the endpoints in Postman.
+
 Register:
 
 ```bash
@@ -77,6 +79,10 @@ docker compose up --build -d
 ```
 
 GitHub Actions runs tests and publishes `ghcr.io/etay1272/auth-api:latest` plus a commit tag. A version tag such as `v1.0.0` publishes a semver image too. The workflow uses the repository `GITHUB_TOKEN`; enable Actions and package publishing in repository settings if needed. Production deployment depends on your host/cloud provider. Configure a protected GitHub Environment and a deployment job for that target before putting server credentials into Actions.
+
+## Jenkins
+
+`Jenkinsfile` runs lint and tests, starts the Compose stack for a health check, and publishes multi-architecture GHCR images on the `main` branch. The Jenkins agent needs Python 3.12, Docker Engine, Docker Compose v2, and Docker Buildx. Add a Jenkins username/password credential with ID `ghcr-packages`; use your GitHub username and a token allowed to publish packages. Configure the job as a multibranch pipeline or set up a webhook for this repository. Test-only database and JWT values in the pipeline are disposable CI values, not production credentials.
 
 ## Configuration
 
