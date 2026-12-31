@@ -7,6 +7,7 @@ from app import models  # noqa: F401 ensures model metadata is registered
 from app.config import get_settings
 from app.database import Base
 
+
 config = context.config
 url = get_settings().database_url
 config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
