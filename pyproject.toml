@@ -3,7 +3,7 @@ name = "auth-api"
 version = "1.0.0"
 description = "A production-minded authentication API with rate limits and login auditing."
 requires-python = ">=3.12"
-dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1", "sqlalchemy>=2.0,<3", "alembic>=1.14,<2", "pydantic-settings>=2.7,<3", "pwdlib[argon2]>=0.2,<1", "PyJWT>=2.10,<3", "slowapi>=0.1.9,<1", "redis>=5.2,<7", "psycopg[binary]>=3.2,<4", "email-validator>=2.2,<3"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1", "sqlalchemy>=2.0,<3", "alembic>=1.14,<2", "pydantic-settings>=2.7,<3", "pwdlib[argon2]>=0.2,<1", "PyJWT>=2.10,<3", "slowapi>=0.1.9,<1", "redis>=5.2,<9", "psycopg[binary]>=3.2,<4", "email-validator>=2.2,<3"]
 
 [build-system]
 requires = ["setuptools>=68"]
